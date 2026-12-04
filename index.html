@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz leerlingadministratie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: Somtoday-training, helder en vriendelijk, zakelijk.
+   IDEA: een quizkaart zoals op een trainingstafel: één vraag, groot, met de bron eronder.
+   PICTURE: de vraagkaart zelf is het beeld; in presentatiemodus vult hij het scherm.
+   COLOUR and TYPE: Somtoday-blauw #1860AA, donkerblauw #13385A, wit; geel #FFBC27 als accent. Open Sans (koppen 800), vrij font zodat de pagina extern gedeeld kan worden.
+   LAYOUT: startscherm met onderwerpkeuze, dan één kaart per vraag, dan uitslag per onderwerp. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0c1a2a);--card:light-dark(#fff,#132a42);--ink:light-dark(#13385a,#e8eff7);--mut:light-dark(#4b5f75,#a9bacb);--blue:light-dark(#1860aa,#5aa0e6);--deep:#13385a;--yel:#ffbc27;--line:light-dark(#d9e2ec,#25405c);--ok:light-dark(#0f7b6c,#60d8ca);--okbg:light-dark(#e4f7f4,#123a37);--bad:light-dark(#c42d16,#ff8a75);--badbg:light-dark(#fdebe7,#3d1d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pl{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--deep);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:10px 10px 10px 2px;padding:8px 12px;display:flex}
+.logo img{height:26px;width:auto;display:block}
+.top .t{font-family:"Open Sans",sans-serif;font-weight:800;font-size:17px;margin-left:auto;opacity:.9}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 60px}
+.btn{border:0;border-radius:10px;padding:12px 22px;min-height:44px;background:var(--blue);color:#fff;font-weight:700}
+.btn.sec{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header class="top">
+  <span class="logo"><img src="logo.png" alt="Somtoday logo"></span>
+  <span class="t">Verdiepende training leerlingadministratie</span>
+</header>
+
+<style>
+#start h1{font-size:clamp(32px,5vw,48px);color:var(--blue);max-width:18ch}
+#start .intro{color:var(--mut);max-width:62ch;font-size:17px;margin:12px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0 26px}
+.chip{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px 12px 12px 3px;padding:12px 14px;min-height:52px;font-weight:600}
+.chip small{grid-column:1;color:var(--mut);font-weight:400;font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--blue);background:light-dark(#eaf2fb,#173a5e)}
+.chip[aria-pressed=true]::after{content:"✓";grid-column:2;grid-row:1/3;color:var(--blue);font-weight:700}
+.lbl{font-family:"Open Sans",sans-serif;font-weight:800;font-size:19px;margin-top:8px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:10px 16px;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 28px}
+.mode{display:flex;flex-direction:column;justify-content:flex-start;border:2px solid var(--line);background:var(--card);border-radius:14px 14px 14px 3px;padding:16px 18px;text-align:left}
+.mode b{display:block;font-family:"Open Sans",sans-serif;font-weight:800;font-size:19px;margin-bottom:4px}
+.mode span{color:var(--mut);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px light-dark(#cfe0f3,#24527f)}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+</style>
+<main class="wrap">
+<section id="start">
+  <h1>Hoe goed ken jij de leerlingadministratie?</h1>
+  <p class="intro">Meerkeuzevragen over het hele administratieve werk in Somtoday, gebaseerd op de handleidingen van de servicedesk. Bij elk antwoord krijg je uitleg en een link naar het helpcentrum-artikel. De vragen voor gevorderden zitten vol instinkers.</p>
+
+  <h2 class="lbl">Niveau</h2>
+  <div class="modes" id="levels">
+    <button class="mode" type="button" data-l="b"><b>Beginner</b><span>Waar vind je wat, wat betekent een status, hoe werkt het basisproces.</span></button>
+    <button class="mode" type="button" data-l="g"><b>Gevorderd</b><span>Uitzonderingen, volgorde van handelingen en antwoorden die bijna kloppen. Pas op voor instinkers.</span></button>
+    <button class="mode" type="button" data-l="a"><b>Door elkaar</b><span>Beide niveaus gemengd.</span></button>
+  </div>
+
+  <div class="row" style="justify-content:space-between"><h2 class="lbl">Onderwerpen</h2>
+    <div class="row"><button class="btn sec" id="all" type="button">Alles</button><button class="btn sec" id="none" type="button">Niets</button></div></div>
+  <div class="grid" id="topics"></div>
+
+  <h2 class="lbl">Hoe zet je de quiz in?</h2>
+  <div class="modes" id="modes">
+    <button class="mode" type="button" data-m="self" aria-pressed="true"><b>Zelf oefenen</b><span>Iedere deelnemer klikt een antwoord aan, krijgt direct uitleg en ziet aan het eind de score per onderwerp.</span></button>
+    <button class="mode" type="button" data-m="pres" aria-pressed="false"><b>Klassikaal presenteren</b><span>Grote vraag op het scherm. De groep denkt mee, jij onthult het antwoord. Pijltjestoetsen en spatie werken.</span></button>
+  </div>
+
+  <h2 class="lbl">Aantal vragen</h2>
+  <div class="row" style="margin:12px 0 28px"><div class="seg" id="count"></div><span id="avail" style="color:var(--mut)"></span></div>
+
+  <button class="btn" id="go" type="button" style="font-size:18px;padding:14px 30px">Start de quiz</button>
+  <p class="note">Vragen en antwoorden zijn opgesteld op basis van de artikelen in het Somtoday-helpcentrum (servicedesk). Controleer bij twijfel altijd het gelinkte artikel; schermen en menupaden kunnen veranderen.</p>
+</section>
+
+<style>
+#quiz,#done{display:none}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;font-weight:600}
+.tag{display:inline-block;background:var(--yel);color:#13385a;border-radius:8px 8px 8px 2px;padding:3px 10px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 20px 4px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 30px light-dark(#13385a14,#0006)}
+.card h2{font-size:clamp(22px,3vw,30px);margin:14px 0 22px;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;min-height:52px;font-size:16px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:light-dark(#eaf2fb,#1d3c5c);color:var(--blue);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:20px;border-left:5px solid var(--blue);background:light-dark(#f2f7fc,#10263c);border-radius:0 12px 12px 0;padding:14px 18px;display:none}
+.fb .v{font-family:"Open Sans",sans-serif;font-weight:800;font-size:19px;margin-bottom:4px}
+.fb a{color:var(--blue);font-weight:600}
+.fb.show{display:block}
+.tag.lv{background:light-dark(#e6eef8,#1d3c5c);color:var(--blue)}
+.ink{display:none;margin-top:10px;background:light-dark(#fff6df,#3a2f12);border-radius:8px;padding:8px 12px;font-size:15px}
+.ink.show{display:block}
+.ink b{color:light-dark(#8a5a00,#ffbc27)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+body.pres .wrap{max-width:1240px}
+body.pres .card h2{font-size:clamp(26px,3.6vw,42px)}
+body.pres .opt{font-size:clamp(17px,1.7vw,22px);padding:16px 20px}
+</style>
+<section id="quiz">
+  <div class="meta"><span id="pos"></span><span id="sc"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <article class="card">
+    <span class="tag" id="qt"></span> <span class="tag lv" id="ql"></span>
+    <h2 id="qq"></h2>
+    <div class="opts" id="qo"></div>
+    <div class="fb" id="fb"><div class="v" id="fv"></div><div id="fe"></div><div class="ink" id="fw"></div><p style="margin:10px 0 0;font-size:14px">Bron: <a id="fl" target="_blank" rel="noopener"></a></p></div>
+  </article>
+  <div class="nav">
+    <button class="btn sec" id="stop" type="button">Stoppen</button>
+    <div class="row"><button class="btn sec" id="prev" type="button">Vorige</button><button class="btn" id="reveal" type="button">Toon antwoord</button><button class="btn" id="next" type="button">Volgende</button></div>
+  </div>
+</section>
+
+<style>
+#done h2{font-size:clamp(30px,4.5vw,46px);color:var(--blue)}
+.big{font-family:"Open Sans",sans-serif;font-weight:800;font-size:clamp(56px,10vw,110px);line-height:1;color:var(--blue)}
+.res{display:grid;gap:8px;margin:24px 0}
+.rr{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.rr .tr{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.rr .tr i{display:block;height:100%;border-radius:99px}
+.rr span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.wrong{display:grid;gap:10px;margin-top:12px}
+.wrong div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.wrong b{display:block}
+@media(max-width:600px){.rr{grid-template-columns:minmax(0,1fr) 5em}.rr .tr{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="done">
+  <div class="row" style="gap:28px;align-items:flex-end"><div class="big" id="pct"></div><div><h2 id="dh"></h2><p id="ds" style="color:var(--mut);margin:6px 0 0"></p></div></div>
+  <h3 style="font-size:22px;margin-top:28px">Score per onderwerp</h3>
+  <div class="res" id="res"></div>
+  <div class="row"><button class="btn" id="again" type="button">Opnieuw met dezelfde instellingen</button><button class="btn sec" id="redo" type="button">Alleen foute vragen herhalen</button><button class="btn sec" id="home" type="button">Terug naar start</button></div>
+  <h3 style="font-size:22px;margin-top:32px" id="wh">Nog even nalezen</h3>
+  <div class="wrong" id="wrong"></div>
+</section>
+</main>
+
+<script>
+{
+const T={afwezigheid:"Afwezigheid",inschrijving:"Inschrijvingen & OSO",uitschrijving:"Uitschrijvingen",rod:"ROD / BRP",examens:"Examens",toetsdossiers:"Toetsdossiers & PTA",plaatsing:"Plaatsingen & registraties",resultaten:"Resultaten invoeren",groepen:"Stam- en lesgroepen",contactmomenten:"Contactmomenten",zorgvierkant:"Zorgvierkant"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q=[],sel=new Set(Object.keys(T)),mode="self",lvl="a",count=20,run=[],i=0,last=[];
+const LV={b:"Beginner",g:"Gevorderd"};
+const inLvl=q=>lvl==="a"||q.l===lvl;
+try{const s=JSON.parse(localStorage.getItem("lla-quiz")||"null");if(s){sel=new Set(s.sel.filter(k=>T[k]));mode=s.mode;count=s.count;lvl=s.lvl||"a"}}catch(e){}
+const save=()=>{try{localStorage.setItem("lla-quiz",JSON.stringify({sel:[...sel],mode,count,lvl}))}catch(e){}};
+const counts=()=>{const c={};Q.filter(inLvl).forEach(q=>c[q.t]=(c[q.t]||0)+1);return c};
+const pool=()=>Q.filter(q=>sel.has(q.t)&&inLvl(q));
+function drawStart(){
+  const c=counts();
+  $("topics").innerHTML=Object.keys(T).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${sel.has(k)}">${T[k]} <small>${c[k]||0} vragen</small></button>`).join("");
+  const n=pool().length;
+  $("count").innerHTML=[10,20,40,0].map(v=>`<button type="button" data-c="${v}" aria-pressed="${count===v}">${v?v:"Alle"}</button>`).join("");
+  $("avail").textContent=n+" vragen beschikbaar";
+  document.querySelectorAll("#modes .mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  document.querySelectorAll("#levels .mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lvl));
+  $("go").disabled=!n;
+}
+$("topics").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);save();drawStart()});
+$("all").onclick=()=>{sel=new Set(Object.keys(T));save();drawStart()};
+$("none").onclick=()=>{sel.clear();save();drawStart()};
+$("count").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;count=+b.dataset.c;save();drawStart()});
+document.querySelectorAll("#modes .mode").forEach(b=>b.onclick=()=>{mode=b.dataset.m;save();drawStart()});
+document.querySelectorAll("#levels .mode").forEach(b=>b.onclick=()=>{lvl=b.dataset.l;save();drawStart()});
+function show(id){["start","quiz","done"].forEach(s=>$(s).style.display=s===id?"block":"none");document.body.classList.toggle("pres",id==="quiz"&&mode==="pres");scrollTo(0,0)}
+function begin(pool,all){
+  let p=shuf(pool);if(count&&!all)p=p.slice(0,count);
+  run=p.map(q=>{const ord=shuf(q.o.map((_,k)=>k));return{q,ord,pick:null,shown:false}});
+  i=0;show("quiz");draw();
+}
+$("go").onclick=()=>begin(pool());
+function draw(){
+  const r=run[i],q=r.q;
+  $("pos").textContent=`Vraag ${i+1} van ${run.length}`;
+  const ok=run.filter(x=>x.pick!==null&&x.pick===x.q.a).length,dn=run.filter(x=>x.pick!==null).length;
+  $("sc").textContent=mode==="self"?`${ok} goed van ${dn} beantwoord`:"";
+  $("prog").style.width=((i+(r.pick!==null||r.shown?1:0))/run.length*100)+"%";
+  $("qt").textContent=T[q.t];$("ql").textContent=LV[q.l];$("qq").textContent=q.q;
+  const done=r.pick!==null||r.shown;
+  $("qo").innerHTML=r.ord.map((k,n)=>{let c="";if(done){if(k===q.a)c="ok";else if(k===r.pick)c="bad";else c="dim"}
+    return `<button class="opt ${c}" type="button" data-k="${k}" ${done||mode==="pres"?"disabled":""}><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}</span></button>`}).join("");
+  const fb=$("fb");fb.classList.toggle("show",done);
+  if(done){const good=r.pick===q.a;$("fv").textContent=mode==="pres"?"Antwoord "+"ABCD"[r.ord.indexOf(q.a)]:good?"Goed!":"Net niet.";$("fv").style.color=mode==="pres"||good?"var(--ok)":"var(--bad)";$("fe").textContent=q.e;$("fl").textContent=q.b;$("fl").href=q.u}
+  const showW=done&&q.w&&(mode==="pres"||r.pick!==q.a);$("fw").classList.toggle("show",!!showW);if(showW)$("fw").innerHTML="<b>Instinker:</b> "+esc(q.w);
+  $("reveal").style.display=mode==="pres"&&!done?"":"none";
+  $("next").style.display=mode==="pres"&&!done?"none":"";
+  $("next").disabled=mode==="self"&&!done;
+  $("next").textContent=i===run.length-1?"Bekijk uitslag":"Volgende";
+  $("prev").disabled=i===0;
+}
+$("qo").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;run[i].pick=+b.dataset.k;draw()});
+$("reveal").onclick=()=>{run[i].shown=true;draw();$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("next").onclick=()=>{if(i<run.length-1){i++;draw()}else finish()};
+$("prev").onclick=()=>{if(i>0){i--;draw()}};
+$("stop").onclick=()=>{mode==="self"&&run.some(r=>r.pick!==null)?finish():(show("start"),drawStart())};
+document.addEventListener("keydown",e=>{if($("quiz").style.display!=="block"||e.target.closest("input,textarea"))return;
+  const r=run[i];
+  if(e.key==="ArrowRight"||(e.key===" "&&mode==="pres")){e.preventDefault();if(mode==="pres"&&!r.shown)$("reveal").click();else if(!$("next").disabled)$("next").click()}
+  else if(e.key==="ArrowLeft")$("prev").click();
+  else if(mode==="self"&&r.pick===null&&/^[a-dA-D1-4]$/.test(e.key)){const n=/\d/.test(e.key)?+e.key-1:"abcd".indexOf(e.key.toLowerCase());if(r.ord[n]!==undefined){r.pick=r.ord[n];draw()}}
+});
+function finish(){
+  show("done");
+  const pres=mode==="pres",ans=run.filter(r=>r.pick!==null);
+  last=run.filter(r=>r.pick!==null&&r.pick!==r.q.a).map(r=>r.q);
+  if(pres){$("pct").textContent=run.length;$("dh").textContent="vragen besproken";$("ds").textContent="In presentatiemodus wordt geen score bijgehouden.";}
+  else{const ok=ans.filter(r=>r.pick===r.q.a).length;const p=ans.length?Math.round(ok/ans.length*100):0;
+    $("pct").textContent=p+"%";$("dh").textContent=p>=80?"Sterk werk!":p>=60?"Goede basis":"Hier valt nog wat te halen";$("ds").textContent=`${ok} van de ${ans.length} vragen goed beantwoord.`}
+  const by={};run.forEach(r=>{const b=by[r.q.t]||(by[r.q.t]={n:0,ok:0,a:0});b.n++;if(r.pick!==null){b.a++;if(r.pick===r.q.a)b.ok++}});
+  $("res").innerHTML=Object.keys(T).filter(k=>by[k]).map(k=>{const b=by[k];const p=b.a?b.ok/b.a*100:0;const col=p>=80?"var(--ok)":p>=60?"var(--yel)":"var(--bad)";
+    return `<div class="rr"><span>${T[k]}</span><span class="tr"><i style="width:${pres?100:p}%;background:${pres?"var(--blue)":col}"></i></span><span>${pres?b.n+" vr.":b.ok+" / "+b.a}</span></div>`}).join("");
+  $("redo").style.display=last.length?"":"none";
+  $("wh").style.display=last.length?"":"none";
+  $("wrong").innerHTML=last.map(q=>`<div><b>${esc(q.q)}</b>Juist: ${esc(q.o[q.a])}<br><a href="${esc(q.u)}" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">${esc(q.b)}</a></div>`).join("");
+}
+$("again").onclick=()=>begin(pool());
+$("redo").onclick=()=>begin(last.slice(),true);
+$("home").onclick=()=>{show("start");drawStart()};
+fetch("vragen.json").then(r=>r.json()).then(d=>{Q=d;drawStart()}).catch(()=>{$("avail").textContent="De vragen konden niet worden geladen. Ververs de pagina."});
+drawStart();
+}
+</script>
+</body>
+</html>
